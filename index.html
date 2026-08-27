@@ -190,6 +190,55 @@ button {
     margin-top: 3px;
 }
 
+
+/* 每日消费总和 */
+.daily-total-card {
+    background: linear-gradient(135deg, #ffffff, #f7f8fc);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 14px rgba(0,0,0,.05);
+}
+
+.daily-total-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.daily-total-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #111827;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.daily-total-title {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.daily-total-date {
+    font-size: 12px;
+    color: #999;
+}
+
+.daily-total-money {
+    font-size: 25px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -.5px;
+}
+
 /* 记录 */
 
 .records {
@@ -535,7 +584,7 @@ button {
     <header class="header">
 
         <div class="header-top">
-            <div class="logo">💰 每日记账</div>
+            <div class="logo">💰 小于❤小王的记账本</div>
             <div class="today" id="todayText"></div>
         </div>
 
@@ -608,6 +657,28 @@ button {
             </div>
 
             <button onclick="changeDate(1)">›</button>
+
+        </div>
+
+
+        <!-- 每日消费总和 -->
+
+        <div class="daily-total-card">
+
+            <div class="daily-total-left">
+
+                <div class="daily-total-icon">💸</div>
+
+                <div>
+                    <div class="daily-total-title">每日消费总和</div>
+                    <div class="daily-total-date" id="dailyTotalDate"></div>
+                </div>
+
+            </div>
+
+            <div class="daily-total-money">
+                ¥ <span id="dailyTotalExpense">0.00</span>
+            </div>
 
         </div>
 
@@ -1225,6 +1296,15 @@ function renderStats() {
 
     document.getElementById("todayBalance")
         .innerText = balance.toFixed(2);
+
+    // 每日消费总和：跟随当前选择的日期自动统计所有支出
+    document.getElementById("dailyTotalExpense")
+        .innerText = expense.toFixed(2);
+
+    const selected = new Date(selectedDate + "T00:00:00");
+
+    document.getElementById("dailyTotalDate")
+        .innerText = `${selected.getMonth() + 1}月${selected.getDate()}日全部消费`;
 
 }
 
